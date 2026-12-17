@@ -551,3 +551,16 @@ a.opt h3 { color: var(--teal, #0e5a58); }
 .spec-table.cmp thead th { width: auto; background: var(--teal-soft); }
 .origin-note { font-size: 13px; opacity: .8; margin-top: 6px; }
 div.opt { cursor: default; }
+/* Phones: keep the menu (hamburger) button visible. The 1360px rule above set the logo back
+   to 18px on small screens, which squeezed the button to nothing on phones up to ~400px wide. */
+.hamburger { flex: 0 0 46px; }
+@media (max-width: 640px) {
+  .header-inner { gap: 12px; }
+  .site-logo { min-width: 0; }
+  .site-logo b { font-size: 14.5px; letter-spacing: .06em; }
+  .site-logo small { font-size: 8.5px; letter-spacing: .18em; }
+}
+@media (max-width: 360px) {
+  .site-logo b { font-size: 13px; letter-spacing: .04em; }
+  .site-logo small { letter-spacing: .12em; }
+}

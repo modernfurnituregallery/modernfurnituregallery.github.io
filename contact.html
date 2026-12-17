@@ -392,6 +392,13 @@
     //  1) Web3Forms (the original setup, so enquiries keep arriving exactly where they do today)
     //  2) FormSubmit -> kulwinderbassi5@gmail.com
     // The customer sees "sent" if either one succeeds, so no enquiry is lost if one service is down.
+    (function () {
+      var started = false;
+      document.getElementById('contactForm').addEventListener('input', function () {
+        if (!started && typeof gtag === 'function') gtag('event', 'form_start', { form_name: 'contact_form' });
+        started = true;
+      });
+    })();
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('submitBtn');
@@ -433,6 +440,7 @@
         this.reset();
       } else {
         errorMsg.style.display = 'block';
+        if (typeof gtag === 'function') gtag('event', 'form_error', { form_name: 'contact_form' });
       }
       btn.textContent = 'Submit';
       btn.disabled = false;

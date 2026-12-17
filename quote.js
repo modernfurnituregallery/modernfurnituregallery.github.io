@@ -51,6 +51,7 @@ document.querySelectorAll('.quick-quote-form').forEach(function (form) {
     } else {
       bad.textContent = 'Something went wrong. Please call us at (905) 956-9200.';
       bad.style.display = 'block';
+      if (typeof gtag === 'function') gtag('event', 'form_error', { form_name: 'quick_quote' });
     }
     btn.textContent = 'Send my quote request'; btn.disabled = false;
   });
